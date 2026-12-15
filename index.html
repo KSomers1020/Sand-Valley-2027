@@ -33,10 +33,10 @@ h2{font-size:28px;font-weight:700;margin-bottom:14px}
 .day h3{font-size:22px}
 .day h3 span{color:var(--green)}
 .note{color:var(--muted);font-size:15px;margin-top:6px}
-.round{display:grid;gap:8px;padding:14px 0 2px;margin-top:12px;border-top:1px solid var(--line)}
-.times{display:flex;gap:18px}
-.times b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
-.times small{color:var(--muted);font-size:13px}
+.round{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:14px 0 2px;margin-top:12px;border-top:1px solid var(--line)}
+.times{display:flex;flex-direction:column;gap:6px}
+.times b{display:block;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.times small{color:var(--muted);font-size:13px;line-height:1.2}
 .what h4{font-size:19px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .what h4 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--line)}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center;font-size:14px;color:var(--muted)}
@@ -62,11 +62,12 @@ h2{font-size:28px;font-weight:700;margin-bottom:14px}
 .amt b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .amt.total{font-weight:600;border-top:2px solid var(--ink)}
 .box h3{font-size:20px;margin-bottom:6px}
-.feat{margin:10px 0 0 20px}
+.feat{margin:10px 0 0;padding-left:18px}
 .feat li{margin-top:4px}
 .box p+p{margin-top:8px}
 .btn{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
-@media(min-width:560px){.round{grid-template-columns:170px 1fr;gap:16px}.times{flex-direction:column;gap:8px}.times div{display:flex;gap:10px;align-items:baseline}}
+@media(min-width:560px){.round{grid-template-columns:170px 1fr;gap:16px}.times b{font-size:18px}.times div{display:flex;gap:10px;align-items:baseline}}
+@media(max-width:480px){body{font-size:15px}h2{font-size:26px}.day,.course,.box{padding:12px 14px}.what h4{font-size:17px}.meta{font-size:13px}.day h3{font-size:20px}}
 footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
@@ -142,7 +143,7 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
     <div class="amt head"><span></span><span>Paid by</span><span>Amount</span></div>
     <div class="amt"><span>Sand Valley Green Fees (paid)</span><span>Kevin</span><b>$1,345.25</b></div>
     <div class="amt"><span>House (to be paid in June)</span><span>Garry</span><b>$857.92</b></div>
-    <div class="amt total"><span>Total for green fees and house</span><span></span><b>$2,203.17</b></div>
+    <div class="amt total"><span>Total</span><span></span><b>$2,203.17</b></div>
   </div>
   <div class="box">
     <h3>Green Fees - Accepting Payments!</h3>
@@ -179,16 +180,16 @@ const days = [
   {day:"Thursday", date:"Aug 5", rounds:[
     {c:"pines", t:["7:40 AM","7:50 AM"], fee:"$76 + cart fees", pre:false},
     {lunch:true},
-    {c:"mammoth", t:["3:30 PM","3:40 PM"], fee:"$340", pre:true, extra:"(+ caddies paid on-site)"}]},
+    {c:"mammoth", t:["3:30 PM","3:40 PM"], fee:"$340", pre:true, extra:"(+caddies)"}]},
   {day:"Friday", date:"Aug 6", rounds:[
     {c:"sandbox", t:["8:18 AM","8:30 AM"], fee:"$95", pre:true},
     {lunch:"Likely at Mammoth Bar"},
-    {c:"sedge", t:["12:00 PM","12:10 PM"], fee:"$340", pre:true, extra:"(+ caddies paid on-site)"},
+    {c:"sedge", t:["12:00 PM","12:10 PM"], fee:"$340", pre:true, extra:"(+caddies)"},
     {bonus:true}]},
   {day:"Saturday", date:"Aug 7", rounds:[
     {c:"commons", t:["8:30 AM","8:40 AM"], fee:"$160", pre:true},
     {lunch:"Likely at Mammoth Bar"},
-    {c:"sandvalley", t:["12:50 PM","1:00 PM"], fee:"$340", pre:true, extra:"(+ caddies paid on-site)"}]},
+    {c:"sandvalley", t:["12:50 PM","1:00 PM"], fee:"$340", pre:true, extra:"(+caddies)"}]},
   {day:"Sunday", date:"Aug 8", note:"Check out by 10:00 AM. Travel to airport."}
 ];
 
