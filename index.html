@@ -46,11 +46,12 @@ h2{font-size:28px;font-weight:700;margin-bottom:14px}
 .chip.pre{background:var(--green-l);color:#1d4a2a}
 .chip.pay{background:var(--gold-l);color:#6e4f03}
 .course{position:relative}
-.mode{position:absolute;top:10px;right:12px;font-size:24px;line-height:1}
-.course h3{padding-right:36px;font-size:22px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.mode{font-size:22px;line-height:1;white-space:nowrap}
+.course h3{font-size:22px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 .key{color:var(--muted);font-size:14px;margin-top:4px}
 .course h3 a{color:inherit;text-decoration:none;border-bottom:2px solid var(--line)}
-.plink{margin-top:10px;font-size:15px;font-weight:500}
+.plink{font-size:15px;font-weight:500}
 .by{font-size:14px;color:var(--muted);margin:4px 0 8px}
 .lunch{margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:8px;font-weight:500}
 .lunch span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
@@ -67,7 +68,7 @@ h2{font-size:28px;font-weight:700;margin-bottom:14px}
 .box p+p{margin-top:8px}
 .btn{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:600}
 @media(min-width:560px){.round{grid-template-columns:170px 1fr;gap:16px}.times b{font-size:18px}.times div{display:flex;gap:10px;align-items:baseline}}
-@media(max-width:480px){body{font-size:15px}h2{font-size:26px}.day,.course,.box{padding:12px 14px}.what h4{font-size:17px}.meta{font-size:13px}.day h3{font-size:20px}}
+@media(max-width:480px){body{font-size:15px}h2{font-size:26px}.day,.course,.box{padding:12px 14px}.what h4{font-size:17px}.course h3{font-size:19px;gap:4px 6px}.course .tag{font-size:10.5px;padding:2px 7px}.meta{font-size:13px}.day h3{font-size:20px}}
 footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 </style>
 </head>
@@ -75,7 +76,7 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 <header>
   <div class="wrap">
     <h1>Sand Valley 2027</h1>
-    <p>August 4 to 8, Nekoosa, Wisconsin. 8 players, 4 vs 4.</p>
+    <p>August 4 to 8, Nekoosa, Wisconsin.</p>
   </div>
 </header>
 <nav><div class="wrap">
@@ -122,8 +123,8 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
   <div class="box">
     <p><b>We suggest flying into Madison (MSN).</b> It's the shortest drive, and we'd like to rent two cars there.</p>
     <ul class="feat">
-      <li>Madison (MSN): about 1 hr 40 min to Sand Valley.</li>
-      <li>Milwaukee (MKE): about 2 hr 40 min to Sand Valley.</li>
+      <li>Madison (MSN): ~1h 40m to Nekoosa.</li>
+      <li>Milwaukee (MKE): ~2h 40m to Nekoosa.</li>
     </ul>
     <p style="margin-top:12px">From Boston, Delta flight DL5603 is nonstop to Madison and lands around 3:15. Chris and Garry are booked to land earlier in the day.</p>
   </div>
@@ -168,17 +169,17 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 const modes = {cart:["🛺","Cart"], walk:["👟","Walking"], caddy:["🏌️👟","Walking with caddies"]};
 const courses = {
   pines: {mode:"cart", url:"https://www.lakearrowheadgolf.com/", name:"Lake Arrowhead: The Pines", format:"2v2 Match Play", blurb:"A budget-friendly warm-up round at nearby Lake Arrowhead, off the Sand Valley property. Tree-lined fairways will contrast the rest of the weekend's golf. This is the only round with the luxury of golf carts, so enjoy nursing the hangover from our opening night between shots."},
-  mammoth: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/mammoth-dunes", preview:"https://coursepreview.golf/mammothdunes/?hole=1", name:"Mammoth Dunes", format:"2v2 Match Play", rank:"#23 Public Course in the USA", blurb:"The most popular course at Sand Valley (according to my boy, Wyatt). Huge dunes, wide landing areas, and firm rolling fairways. Open and forgiving, but the Par 73 course still tests your game."},
+  mammoth: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/mammoth-dunes", preview:"https://coursepreview.golf/mammothdunes/?hole=1", name:"Mammoth Dunes", format:"2v2 Match Play", rank:"#23 Public Course in USA", blurb:"The most popular course at Sand Valley (according to my boy, Wyatt). Huge dunes, wide landing areas, and firm rolling fairways. Open and forgiving, but the Par 73 course still tests your game."},
   sandbox: {mode:"walk", url:"https://www.sandvalley.com/golf-courses/sandbox", name:"The Sandbox", tag:"Par 3", format:"4v4 Team Stroke Play", blurb:"A 17-hole par-3 course on restored sand prairie. It's essentially The Cradle of Sand Valley, but (almost) double the fun. Sunday bags are provided, and you can get through the course with a couple of wedges, a mid-iron, and a putter."},
-  sedge: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sedge-valley", preview:"https://coursepreview.golf/sedgevalley/?hole=1", name:"Sedge Valley", format:"2v2 Stableford", rank:"#32 Public Course in the USA", blurb:"A Tom Doak designed heathland-inspired course tucked into a quieter corner of the property. Don't let the Par 68 and 5,800 yds from the tips fool you... Sedge Valley makes you get creative on your approaches and execute your short game if you want to score."},
+  sedge: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sedge-valley", preview:"https://coursepreview.golf/sedgevalley/?hole=1", name:"Sedge Valley", format:"2v2 Stableford", rank:"#32 Public Course in USA", blurb:"A Tom Doak designed heathland-inspired course tucked into a quieter corner of the property. Don't let the Par 68 and 5,800 yds from the tips fool you... Sedge Valley makes you get creative on your approaches and execute your short game if you want to score."},
   commons: {mode:"walk", url:"https://www.sandvalley.com/golf-courses/commons", preview:"https://coursepreview.golf/commons/?hole=1", name:"The Commons", tag:"12 holes", format:"2v2 Scramble Match", blurb:"A unique routing with 12 holes that makes for a fun bonus round on the trip. The Commons plays as a par 45 with one par-5, seven short par-4s (none over 400 yds), and four par-3s. The risk-reward style plays into a scramble match style perfectly."},
-  sandvalley: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sand-valley", preview:"https://coursepreview.golf/sandvalley/?hole=1", name:"Sand Valley", format:"1v1 Match Play", rank:"#21 Public Course in the USA", blurb:"The namesake of the resort and the original links layout on the property. A challenging par 72 that features an extra par-3 and an extra par-5 from your usual layouts. Finding the fairway shouldn't be too tough, but sloped greens hide behind giant bunkers, making this one a challenge and a hell of a grand finale."}
+  sandvalley: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sand-valley", preview:"https://coursepreview.golf/sandvalley/?hole=1", name:"Sand Valley", format:"1v1 Match Play", rank:"#21 Public Course in USA", blurb:"The namesake of the resort and the original links layout on the property. A challenging par 72 that features an extra par-3 and an extra par-5 from your usual layouts. Finding the fairway shouldn't be too tough, but sloped greens hide behind giant bunkers, making this one a challenge and a hell of a grand finale."}
 };
-// t = tee times for Group A, Group B. pre = prepaid.
+// t = tee times. pre = prepaid.
 const days = [
   {day:"Wednesday", date:"Aug 4", note:"Fly into Madison (or Milwaukee), drive up and check in at the house (check-in is 4:00 PM). Nothing booked as a group."},
   {day:"Thursday", date:"Aug 5", rounds:[
-    {c:"pines", t:["7:40 AM","7:50 AM"], fee:"$76 + cart fees", pre:false},
+    {c:"pines", t:["7:40 AM","7:50 AM"], fee:"$76 per person + cart fees", full:true, pre:false},
     {lunch:true},
     {c:"mammoth", t:["3:30 PM","3:40 PM"], fee:"$340", pre:true, extra:"(+caddies)"}]},
   {day:"Friday", date:"Aug 6", rounds:[
@@ -199,21 +200,20 @@ document.getElementById("days").innerHTML = days.map(d => `
     ${d.note ? `<p class="note">${d.note}</p>` : ""}
     ${(d.rounds||[]).map(r => { if (r.bonus) return `<p class="bonus">We may book another round on one of the short courses. Third rounds of the day on property are free.</p>`; if (r.lunch) return `<div class="lunch">Lunch<span>${r.lunch === true ? "Time and place to be decided" : r.lunch}</span></div>`; const c = courses[r.c]; return `
     <div class="round">
-      <div class="times">${r.t.map((t,i) => `<div><b>${t}</b><small>Group ${"AB"[i]}</small></div>`).join("")}</div>
+      <div class="times">${r.t.map((t,i) => `<div><b>${t}</b></div>`).join("")}</div>
       <div class="what">
         <h4><a href="#c-${r.c}">${c.name}</a>${c.tag ? `<span class="tag">${c.tag}</span>` : ""}</h4>
-        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.pre ? "Prepaid" : "Pay at course"}</span><span>${r.fee} per person${r.extra ? " " + r.extra : ""}</span></div>
+        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.pre ? "Prepaid" : "Pay at course"}</span><span>${r.fee}${r.full ? "" : " per person"}${r.extra ? " " + r.extra : ""}</span></div>
       </div>
     </div>`; }).join("")}
   </article>`).join("");
 
 document.getElementById("course-list").innerHTML = Object.entries(courses).map(([k,c]) => `
   <article class="course" id="c-${k}">
-    <span class="mode" role="img" aria-label="${modes[c.mode][1]}" title="${modes[c.mode][1]}">${modes[c.mode][0]}</span>
     <h3><a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>${c.tag ? `<span class="tag">${c.tag}</span>` : ""}${c.rank ? `<span class="tag rank">${c.rank}</span>` : ""}</h3>
     <p class="by">Format: ${c.format}</p>
     <p>${c.blurb}</p>
-    ${c.preview ? `<p class="plink"><a href="${c.preview}" target="_blank" rel="noopener">Hole-by-hole flyover</a></p>` : ""}
+    <div class="cfoot">${c.preview ? `<span class="plink"><a href="${c.preview}" target="_blank" rel="noopener">Hole-by-hole flyover</a></span>` : "<span></span>"}<span class="mode" role="img" aria-label="${modes[c.mode][1]}" title="${modes[c.mode][1]}">${modes[c.mode][0]}</span></div>
   </article>`).join("");
 (function(){
   var nav=document.querySelector("nav");
