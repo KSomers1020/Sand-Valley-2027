@@ -19,6 +19,7 @@ header{background:linear-gradient(to top,rgba(14,32,20,.88) 0%,rgba(14,32,20,.4)
 header .wrap{width:100%}
 h1,h2,h3,h4{font-family:"Zilla Slab",Georgia,serif;line-height:1.15}
 h1{font-size:clamp(36px,11vw,56px);font-weight:700}
+.countdown{display:inline-block;margin-bottom:10px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.4)}
 header p{color:#e8eee4;margin-top:8px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 nav{position:sticky;top:0;z-index:5;margin-top:-64px;border-bottom:1px solid transparent}
 nav.stuck{background:var(--bg);border-bottom-color:var(--line);padding-top:env(safe-area-inset-top)}
@@ -75,6 +76,7 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 <body>
 <header>
   <div class="wrap">
+    <div><span class="countdown" id="countdown"></span></div>
     <h1>Sand Valley 2027</h1>
     <p>August 4 to 8, Nekoosa, Wisconsin.</p>
   </div>
@@ -84,6 +86,12 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 </div></nav>
 
 <main class="wrap">
+<section class="intro"><div class="box">
+  <p>We're back for another year, gentlemen. And this time we're heading up to The Badger State. Our tolerance for sweltering heat and nagging bugs was too low, so I hope your tolerance for dairy products and sand in your shoes is a little higher.</p>
+  <p>We once again have a dope house, complete with a golf sim and plenty of other great amenities. Average August temps in the high 70s to low 80s mean it's perfect weather for multiple rounds per day, and evenings in the mid 50s mean the fire pit and hot tub will get plenty of use.</p>
+  <p>Most of the golf (5 out of 6 rounds) will take place at the Sand Valley resort. They have some of the best public courses in the country, and the property looks incredible. You can check out a flyover of most of the courses we'll play down below.</p>
+  <p>As we get closer to the trip and have everyone locked in, I'll start adding in the rules, players page, and competition site. For now, just check in here every once in a while and drool with anticipation.</p>
+</div></section>
 <section id="schedule"><h2>Schedule</h2><div id="days"></div></section>
 <section id="courses"><h2>Courses</h2>
   <div class="box">
@@ -215,6 +223,19 @@ document.getElementById("course-list").innerHTML = Object.entries(courses).map((
     <p>${c.blurb}</p>
     <div class="cfoot">${c.preview ? `<span class="plink"><a href="${c.preview}" target="_blank" rel="noopener">Hole-by-hole flyover</a></span>` : "<span></span>"}<span class="mode" role="img" aria-label="${modes[c.mode][1]}" title="${modes[c.mode][1]}">${modes[c.mode][0]}</span></div>
   </article>`).join("");
+(function(){
+  var el=document.getElementById("countdown");
+  var target=new Date("2027-08-04T16:00:00-05:00").getTime();
+  function p(n){return n<10?"0"+n:""+n}
+  function tick(){
+    var ms=target-Date.now();
+    if(ms<=0){el.textContent="We're here!";return}
+    var s=Math.floor(ms/1000),d=Math.floor(s/86400);s-=d*86400;
+    var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
+    el.textContent=d+" days "+p(h)+"h "+p(m)+"m "+p(s)+"s";
+  }
+  tick();setInterval(tick,1000);
+})();
 (function(){
   var nav=document.querySelector("nav");
   function f(){nav.classList.toggle("stuck",nav.getBoundingClientRect().top<=0)}
