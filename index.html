@@ -54,6 +54,7 @@ h2{font-size:28px;font-weight:700;margin-bottom:14px}
 .course h3 a{color:inherit;text-decoration:none;border-bottom:2px solid var(--line)}
 .plink{font-size:15px;font-weight:500}
 .by{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.rnote{margin-top:6px;font-size:13px;font-style:italic;color:var(--muted)}
 .lunch{margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:8px;font-weight:500}
 .lunch span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
 .bonus{margin-top:12px;padding:10px 12px;border-left:4px solid var(--gold);background:var(--gold-l);border-radius:6px;font-size:15px}
@@ -89,7 +90,7 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
 <section class="intro"><div class="box">
   <p>We're back for another year, gentlemen. And this time we're heading up to The Badger State. Our tolerance for sweltering heat and nagging bugs was too low, so I hope your tolerance for dairy products and sand in your shoes is a little higher.</p>
   <p>We once again have a dope house, complete with a golf sim and plenty of other great amenities. Average August temps in the high 70s to low 80s mean it's perfect weather for multiple rounds per day, and evenings in the mid 50s mean the fire pit and hot tub will get plenty of use.</p>
-  <p>Most of the golf (5 out of 6 rounds) will take place at the Sand Valley resort. They have some of the best public courses in the country, and the property looks incredible. You can check out a flyover of most of the courses we'll play down below.</p>
+  <p>Most of the golf (6 out of 7 rounds) will take place at the Sand Valley resort. They have some of the best public courses in the country, and the property looks incredible. You can check out a flyover of most of the courses we'll play down below.</p>
   <p>As we get closer to the trip and have everyone locked in, I'll start adding in the rules, players page, and competition site. For now, just check in here every once in a while and drool with anticipation.</p>
 </div></section>
 <section id="schedule"><h2>Schedule</h2><div id="days"></div></section>
@@ -150,9 +151,9 @@ footer{margin-top:30px;color:var(--muted);font-size:14px;text-align:center}
   <div class="box">
     <h3>Paid in Advance - Per Person</h3>
     <div class="amt head"><span></span><span>Paid by</span><span>Amount</span></div>
-    <div class="amt"><span>Sand Valley Green Fees (paid)</span><span>Kevin</span><b>$1,345.25</b></div>
+    <div class="amt"><span>Sand Valley Green Fees (paid)</span><span>Kevin</span><b>$1,413.75</b></div>
     <div class="amt"><span>House (to be paid in June)</span><span>Garry</span><b>$857.92</b></div>
-    <div class="amt total"><span>Total</span><span></span><b>$2,203.17</b></div>
+    <div class="amt total"><span>Total</span><span></span><b>$2,271.67</b></div>
   </div>
   <div class="box">
     <h3>Green Fees - Accepting Payments!</h3>
@@ -180,7 +181,7 @@ const courses = {
   mammoth: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/mammoth-dunes", preview:"https://coursepreview.golf/mammothdunes/?hole=1", name:"Mammoth Dunes", format:"2v2 Match Play", rank:"#23 Public Course in USA", blurb:"The most popular course at Sand Valley (according to my boy, Wyatt). Huge dunes, wide landing areas, and firm rolling fairways. Open and forgiving, but the Par 73 course still tests your game."},
   sandbox: {mode:"walk", url:"https://www.sandvalley.com/golf-courses/sandbox", name:"The Sandbox", tag:"Par 3", format:"4v4 Team Stroke Play", blurb:"A 17-hole par-3 course on restored sand prairie. It's essentially The Cradle of Sand Valley, but (almost) double the fun. Sunday bags are provided, and you can get through the course with a couple of wedges, a mid-iron, and a putter."},
   sedge: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sedge-valley", preview:"https://coursepreview.golf/sedgevalley/?hole=1", name:"Sedge Valley", format:"2v2 Stableford", rank:"#32 Public Course in USA", blurb:"A Tom Doak designed heathland-inspired course tucked into a quieter corner of the property. Don't let the Par 68 and 5,800 yds from the tips fool you... Sedge Valley makes you get creative on your approaches and execute your short game if you want to score."},
-  commons: {mode:"walk", url:"https://www.sandvalley.com/golf-courses/commons", preview:"https://coursepreview.golf/commons/?hole=1", name:"The Commons", tag:"12 holes", format:"2v2 Scramble Match", blurb:"A unique routing with 12 holes that makes for a fun bonus round on the trip. The Commons plays as a par 45 with one par-5, seven short par-4s (none over 400 yds), and four par-3s. The risk-reward style plays into a scramble match style perfectly."},
+  commons: {mode:"walk", url:"https://www.sandvalley.com/golf-courses/commons", preview:"https://coursepreview.golf/commons/?hole=1", name:"The Commons", tag:"12 holes", format:"2v2 Scramble Match", blurb:"A unique routing with 12 holes that makes for a fun bonus round on the trip. The Commons plays as a par 45 with one par-5, seven short par-4s (none over 400 yds), and four par-3s. The risk-reward style plays into a scramble match style perfectly. We will be playing a non-competitive round here Friday evening, giving everyone a chance to scout the course and determine their best scramble partnerships."},
   sandvalley: {mode:"caddy", url:"https://www.sandvalley.com/golf-courses/sand-valley", preview:"https://coursepreview.golf/sandvalley/?hole=1", name:"Sand Valley", format:"1v1 Match Play", rank:"#21 Public Course in USA", blurb:"The namesake of the resort and the original links layout on the property. A challenging par 72 that features an extra par-3 and an extra par-5 from your usual layouts. Finding the fairway shouldn't be too tough, but sloped greens hide behind giant bunkers, making this one a challenge and a hell of a grand finale."}
 };
 // t = tee times. pre = prepaid.
@@ -191,10 +192,10 @@ const days = [
     {lunch:true},
     {c:"mammoth", t:["3:30 PM","3:40 PM"], fee:"$340", pre:true, extra:"(+caddies)"}]},
   {day:"Friday", date:"Aug 6", rounds:[
-    {c:"sandbox", t:["8:18 AM","8:30 AM"], fee:"$95", pre:true},
+    {c:"sandbox", t:["8:18 AM","8:30 AM"], chip:"Free", fee:"Third round of the day on property", full:true, pre:true},
     {lunch:"Likely at Mammoth Bar"},
     {c:"sedge", t:["12:00 PM","12:10 PM"], fee:"$340", pre:true, extra:"(+caddies)"},
-    {bonus:true}]},
+    {c:"commons", t:["4:40 PM","4:52 PM"], fee:"$160", pre:true, note:"A fun round, not counting toward the tournament."}]},
   {day:"Saturday", date:"Aug 7", rounds:[
     {c:"commons", t:["8:30 AM","8:40 AM"], fee:"$160", pre:true},
     {lunch:"Likely at Mammoth Bar"},
@@ -211,7 +212,7 @@ document.getElementById("days").innerHTML = days.map(d => `
       <div class="times">${r.t.map((t,i) => `<div><b>${t}</b></div>`).join("")}</div>
       <div class="what">
         <h4><a href="#c-${r.c}">${c.name}</a>${c.tag ? `<span class="tag">${c.tag}</span>` : ""}</h4>
-        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.pre ? "Prepaid" : "Pay at course"}</span><span>${r.fee}${r.full ? "" : " per person"}${r.extra ? " " + r.extra : ""}</span></div>
+        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.chip || (r.pre ? "Prepaid" : "Pay at course")}</span><span>${r.fee}${r.full ? "" : " per person"}${r.extra ? " " + r.extra : ""}</span></div>${r.note ? `<p class="rnote">${r.note}</p>` : ""}
       </div>
     </div>`; }).join("")}
   </article>`).join("");
