@@ -192,7 +192,7 @@ const days = [
     {lunch:true},
     {c:"mammoth", t:["3:30 PM","3:40 PM"], fee:"$340", pre:true, extra:"(+caddies)"}]},
   {day:"Friday", date:"Aug 6", rounds:[
-    {c:"sandbox", t:["8:18 AM","8:30 AM"], chip:"Free", fee:"Third round of the day on property", full:true, pre:true},
+    {c:"sandbox", t:["8:18 AM","8:30 AM"], chip:"Free", fee:"", full:true, pre:true},
     {lunch:"Likely at Mammoth Bar"},
     {c:"sedge", t:["12:00 PM","12:10 PM"], fee:"$340", pre:true, extra:"(+caddies)"},
     {c:"commons", t:["4:40 PM","4:52 PM"], fee:"$160", pre:true, note:"A fun round, not counting toward the tournament."}]},
@@ -212,7 +212,7 @@ document.getElementById("days").innerHTML = days.map(d => `
       <div class="times">${r.t.map((t,i) => `<div><b>${t}</b></div>`).join("")}</div>
       <div class="what">
         <h4><a href="#c-${r.c}">${c.name}</a>${c.tag ? `<span class="tag">${c.tag}</span>` : ""}</h4>
-        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.chip || (r.pre ? "Prepaid" : "Pay at course")}</span><span>${r.fee}${r.full ? "" : " per person"}${r.extra ? " " + r.extra : ""}</span></div>${r.note ? `<p class="rnote">${r.note}</p>` : ""}
+        <div class="meta"><span class="chip ${r.pre ? "pre" : "pay"}">${r.chip || (r.pre ? "Prepaid" : "Pay at course")}</span>${r.fee ? `<span>${r.fee}${r.full ? "" : " per person"}${r.extra ? " " + r.extra : ""}</span>` : ""}</div>${r.note ? `<p class="rnote">${r.note}</p>` : ""}
       </div>
     </div>`; }).join("")}
   </article>`).join("");
